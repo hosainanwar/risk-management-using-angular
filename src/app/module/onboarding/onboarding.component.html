@@ -1,0 +1,117 @@
+<div class="container">
+  <div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="card-title mb-4">Risk Management Onboarding</h2>
+
+          <form [formGroup]="riskForm" (ngSubmit)="onSubmit()">
+            <!-- Risk Category -->
+            <div class="mb-3">
+              <label for="riskCategory" class="form-label">Risk Category <span class="text-danger">*</span></label>
+              <select
+                class="form-select"
+                id="riskCategory"
+                formControlName="riskCategory"
+                [class.is-invalid]="isFieldInvalid('riskCategory')">
+                <option value="">Select a category</option>
+                <option value="operational">Operational Risk</option>
+                <option value="financial">Financial Risk</option>
+                <option value="strategic">Strategic Risk</option>
+                <option value="compliance">Compliance Risk</option>
+                <option value="reputational">Reputational Risk</option>
+              </select>
+              <div class="invalid-feedback">
+                Risk category is required
+              </div>
+            </div>
+
+            <!-- Risk Description -->
+            <div class="mb-3">
+              <label for="riskDescription" class="form-label">Risk Description <span class="text-danger">*</span></label>
+              <textarea
+                class="form-control"
+                id="riskDescription"
+                formControlName="riskDescription"
+                rows="3"
+                placeholder="Describe the risk in detail (minimum 10 characters)"
+                [class.is-invalid]="isFieldInvalid('riskDescription')"></textarea>
+              <div class="invalid-feedback">
+                Risk description is required (minimum 10 characters)
+              </div>
+            </div>
+
+            <!-- Probability -->
+            <div class="mb-3">
+              <label for="probability" class="form-label">Probability <span class="text-danger">*</span></label>
+              <select
+                class="form-select"
+                id="probability"
+                formControlName="probability"
+                [class.is-invalid]="isFieldInvalid('probability')">
+                <option value="">Select probability</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+                <option value="very-high">Very High</option>
+              </select>
+              <div class="invalid-feedback">
+                Probability is required
+              </div>
+            </div>
+
+            <!-- Impact -->
+            <div class="mb-3">
+              <label for="impact" class="form-label">Impact <span class="text-danger">*</span></label>
+              <select
+                class="form-select"
+                id="impact"
+                formControlName="impact"
+                [class.is-invalid]="isFieldInvalid('impact')">
+                <option value="">Select impact level</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+                <option value="critical">Critical</option>
+              </select>
+              <div class="invalid-feedback">
+                Impact level is required
+              </div>
+            </div>
+
+            <!-- Mitigation Strategy -->
+            <div class="mb-3">
+              <label for="mitigationStrategy" class="form-label">Mitigation Strategy <span class="text-danger">*</span></label>
+              <textarea
+                class="form-control"
+                id="mitigationStrategy"
+                formControlName="mitigationStrategy"
+                rows="3"
+                placeholder="Describe your mitigation strategy (minimum 10 characters)"
+                [class.is-invalid]="isFieldInvalid('mitigationStrategy')"></textarea>
+              <div class="invalid-feedback">
+                Mitigation strategy is required (minimum 10 characters)
+              </div>
+            </div>
+
+            <!-- Success Message -->
+            <div class="alert alert-success" *ngIf="successMessage">
+              {{ successMessage }}
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid gap-2">
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="loading">
+                <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                {{ loading ? 'Saving...' : 'Submit Risk Assessment' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

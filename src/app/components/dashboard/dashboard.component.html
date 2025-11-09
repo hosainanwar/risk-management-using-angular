@@ -1,0 +1,45 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <span class="navbar-brand">Risk Management System</span>
+    <div class="d-flex">
+      <span class="navbar-text me-3">Welcome, {{ username }}</span>
+      <button class="btn btn-outline-light btn-sm" (click)="logout()">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Risk Assessment Dashboard</h2>
+    <button class="btn btn-primary" (click)="goToOnboarding()">
+      + Add New Risk
+    </button>
+  </div>
+
+  <div *ngIf="riskData.length === 0" class="alert alert-info">
+    No risk assessments found. Click "Add New Risk" to create one.
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3" *ngFor="let risk of riskData">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <strong>{{ risk.riskCategory | titlecase }} Risk</strong>
+        </div>
+        <div class="card-body">
+          <p><strong>Description:</strong> {{ risk.riskDescription }}</p>
+          <div class="row">
+            <div class="col-6">
+              <span class="badge bg-warning">Probability: {{ risk.probability | titlecase }}</span>
+            </div>
+            <div class="col-6">
+              <span class="badge bg-danger">Impact: {{ risk.impact | titlecase }}</span>
+            </div>
+          </div>
+          <p class="mt-3"><strong>Mitigation:</strong> {{ risk.mitigationStrategy }}</p>
+          <small class="text-muted">Created: {{ risk.createdAt | date:'medium' }}</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
